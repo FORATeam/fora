@@ -6,7 +6,7 @@ set :repo_url, 'https://github.com/FORATeam/fora.git'
 set :repo_tree, 'client'
 set :deploy_to, '/var/www/fora-client'
 set :nvm_type, :user
-set :nvm_node, 'v22.11.0'
+set :nvm_node, 'v22.24.0'
 set :nvm_map_bins, %w{node npm pnpm}
 set :pnpm_flags, %w{--silent}
 
