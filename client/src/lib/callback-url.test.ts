@@ -16,6 +16,8 @@ describe('getSafeCallbackUrl', () => {
     'https://evil.example/login',
     '//evil.example/login',
     '/\\evil.example/login',
+    `${window.location.origin}//evil.example/login`,
+    '/.//evil.example/login',
   ])('falls back to the default for %s', (input) => {
     expect(getSafeCallbackUrl(input)).toBe('/auth/projects');
   });
