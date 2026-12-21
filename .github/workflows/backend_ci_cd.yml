@@ -109,6 +109,79 @@ jobs:
         working-directory: backend
         run: bundle exec brakeman
 
+  # Tests boot the app through rake/RSpec, which run Bundler first. The servers start it through
+  # Passenger's loader instead, so boot it the same way: staging env, no dev/test gems, Passenger.
+  staging_boot:
+    name: Boot backend in staging mode
+    runs-on: ubuntu-24.04
+    env:
+      RAILS_ENV: staging
+      BUNDLE_WITHOUT: development:test
+      # Keep in step with the servers. They run a release older than 6.0.24, which fails to boot
+      # apps whose lockfile pins default gems such as base64.
+      PASSENGER_VERSION: 6.0.23
+      DATABASE_NAME: fora_staging
+      DATABASE_PASSWORD: postgres
+      DATABASE_USER: postgres
+      SECRET_KEY_BASE: SECRET
+      JWT_SECRET: SECRET
+      REDIS_URL: redis://localhost:6379
+      AWS_REGION: us-east-1
+      AWS_S3_BUCKET_NAME: ci-boot-check
+      AWS_ACCESS_KEY_ID: ci-boot-check
+      AWS_SECRET_ACCESS_KEY: ci-boot-check
+
+    services:
+      postgres:
+        image: postgis/postgis:14-master
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: ${{ env.DATABASE_USER }}
+          POSTGRES_PASSWORD: ${{ env.DATABASE_PASSWORD }}
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout️
+        uses: actions/checkout@v7
+
+      - name: Install ruby + gems
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.1.2
+          bundler-cache: true
+          working-directory: backend
+
+      - name: Setup database
+        working-directory: backend
+        run: bin/rails db:create db:schema:load
+
+      - name: Install Passenger
+        run: gem install passenger -v "$PASSENGER_VERSION" --no-document
+
+      - name: Start app with Passenger
+        working-directory: backend
+        run: passenger start --environment staging --port 3000 --daemonize --log-file "$RUNNER_TEMP/passenger.log"
+
+      - name: Request an API route
+        run: |
+          for i in $(seq 30); do
+            code=$(curl -s -o "$RUNNER_TEMP/response" -w '%{http_code}' http://localhost:3000/api/v1/areas || true)
+            [ "$code" = 200 ] && echo "GET /api/v1/areas -> 200" && exit 0
+            sleep 2
+          done
+          echo "GET /api/v1/areas -> $code"
+          cat "$RUNNER_TEMP/response"
+          exit 1
+
+      - name: Show Passenger log
+        if: failure()
+        run: cat "$RUNNER_TEMP/passenger.log"
+
   # Not a dependency of deploy: the lockfile has known advisories that need
   # a Rails upgrade, and they shouldn't block deploying unrelated changes.
   dependency_audit:
@@ -135,7 +208,7 @@ jobs:
 #    if: (github.head_ref || github.ref_name) == 'main' || (github.head_ref || github.ref_name) == 'staging'
     if: (github.head_ref || github.ref_name) == 'staging'
     runs-on: ubuntu-24.04
-    needs: [ruby_linter, security, tests]
+    needs: [ruby_linter, security, tests, staging_boot]
 
     steps:
       - name: Checkout code
