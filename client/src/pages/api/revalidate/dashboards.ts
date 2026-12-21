@@ -1,6 +1,10 @@
-async function handler(req, res) {
+import type { NextApiRequest, NextApiResponse } from 'next';
+
+import { hasRevalidationSecret } from '@/lib/revalidation';
+
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   // Check for secret to confirm this is a valid request
-  if (req.query.secret !== process.env.SECRET_TOKEN) {
+  if (!hasRevalidationSecret(req)) {
     return res.status(401).json({ message: 'Invalid token' });
   }
 
@@ -17,7 +21,7 @@ async function handler(req, res) {
     // If there was an error, Next.js will continue
     // to show the last successfully generated page
     console.error(err);
-    return res.status(500).send(err.toString());
+    return res.status(500).send('Error revalidating');
   }
 }
 

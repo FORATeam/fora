@@ -10,6 +10,7 @@ import { signIn } from 'next-auth/react';
 
 import { AuthWrapper } from 'containers/wrapper/component';
 
+import { getSafeCallbackUrl } from '@/lib/callback-url';
 import Button from 'components/button';
 import { Input } from 'components/forms/input/component';
 import { withAuth } from 'hoc/auth';
@@ -29,7 +30,7 @@ const SignInPage: React.FC = () => {
         });
 
         if (res?.ok) {
-          router.push(callbackUrl ?? '/auth/projects');
+          router.push(getSafeCallbackUrl(callbackUrl));
         } else {
           throw new Error(res?.error || 'Failed to login');
         }
