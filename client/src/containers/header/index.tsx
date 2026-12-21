@@ -40,7 +40,7 @@ const Header = () => {
           {/* LOGO */}
           <Link href="/">
             <Image
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH}${LOGO_SVG}`}
+              src={LOGO_SVG}
               alt="Logo"
               width={pathname === '/' ? 156 : 156 - 156 * 0.2}
               height={pathname === '/' ? 72 : 72 - 72 * 0.2}

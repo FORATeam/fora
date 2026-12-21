@@ -1,6 +1,3 @@
-const withPlugins = require('next-compose-plugins');
-const withOptimizedImages = require('next-optimized-images');
-
 const apiOrigin = process.env.NEXT_PUBLIC_API_URL
   ? new URL(process.env.NEXT_PUBLIC_API_URL).origin
   : '';
@@ -47,6 +44,22 @@ const nextConfig = {
     ],
   },
   output: 'standalone',
+  webpack(config) {
+    const imageRule = config.module.rules.find((rule) => rule?.loader === 'next-image-loader');
+    const notSprite = { not: [...imageRule.resourceQuery.not, /sprite/] };
+    // A custom .svg rule makes Next drop svg from its image rule, so plain svg imports get their own copy of it.
+    config.module.rules.push(
+      { ...imageRule, test: /\.svg$/i, resourceQuery: notSprite },
+      {
+        test: /\.svg$/i,
+        resourceQuery: /sprite/,
+        // Several icons share a file name in different folders; the hash keeps their symbol ids apart.
+        use: { loader: 'svg-sprite-loader', options: { symbolId: '[name]-[hash:8]' } },
+      },
+    );
+    imageRule.resourceQuery = notSprite;
+    return config;
+  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
     return [{ source: '/:path*', headers: securityHeaders }];
@@ -62,11 +75,4 @@ const nextConfig = {
   },
 };
 
-module.exports = withPlugins(
-  [
-    withOptimizedImages({
-      optimizeImages: false,
-    }),
-  ],
-  nextConfig,
-);
+module.exports = nextConfig;
