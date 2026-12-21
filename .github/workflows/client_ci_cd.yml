@@ -1,13 +1,73 @@
 name: Client CI/CD
 
-on: [ push, workflow_dispatch ]
+on:
+  push:
+    paths:
+      - 'client/**'
+      - '.github/workflows/client_ci_cd.yml'
+  workflow_dispatch:
 
 env:
   NEXT_PUBLIC_BASE_PATH: ""
 
 jobs:
+  checks:
+    name: Client checks
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          package_json_file: client/package.json
+
+      - name: Node setup
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: client/.nvmrc
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check-types
+
+      - name: Lint
+        run: pnpm exec eslint -c .eslintrc.js --ext .js,.jsx,.ts,.tsx --ignore-path .eslintignore --max-warnings 0 .
+
+      - name: Unit tests
+        run: pnpm vitest run
+
+  audit:
+    name: Client dependency audit
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          package_json_file: client/package.json
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
+
   deploy:
     name: Deploy client app
+    needs: checks
     #    if: (github.head_ref || github.ref_name) == 'main' || (github.head_ref || github.ref_name) == 'staging'
     if: (github.head_ref || github.ref_name) == 'staging'
     runs-on: ubuntu-22.04

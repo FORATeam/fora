@@ -18,5 +18,9 @@ which is already configured. There are preconfigured [Github Actions](https://gi
 automatically deploy both applications from key branches (`staging` and `main`) to their corresponding server
 environments (`staging` and `production`).
 
+The client deploy only runs after the `Client checks` job passes (type check, lint with no warnings, unit tests). The
+`Client dependency audit` job reports high and critical advisories in production dependencies but does not block the
+deploy yet.
+
 Actions in the workflows are pinned to full commit SHAs, with the release tag in a trailing comment. Pin new actions the
 same way; Dependabot opens a monthly PR to update them.
