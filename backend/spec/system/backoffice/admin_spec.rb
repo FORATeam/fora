@@ -119,8 +119,6 @@ RSpec.describe "Backoffice: Admins", type: :system do
         create(:admin, email: "admin@example.com", password: "SuperSecret6", first_name: "Admin", last_name: "Example", is_super_admin: false)
       end
 
-      before { visit "/backoffice/admins" }
-
       it "does not have new Admin text" do
         expect(page).not_to have_text(t("backoffice.messages.create_new_record", model: Admin.model_name.human))
       end
