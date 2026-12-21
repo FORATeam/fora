@@ -10,9 +10,6 @@ set :nvm_node, 'v22.11.0'
 set :nvm_map_bins, %w{node npm pnpm}
 set :pnpm_flags, %w{--silent}
 
-set :repository_cache, "git_cache"
-set :deploy_via, :remote_cache
-
 set :keep_releases, 3
 set :keep_assets, 3
 
