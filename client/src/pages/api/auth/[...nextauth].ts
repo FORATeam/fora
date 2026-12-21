@@ -4,6 +4,7 @@ import NextAuth, { getServerSession } from 'next-auth';
 import type { NextAuthOptions } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 
+import { getApiTokenExpiry, isApiTokenExpired } from '@/lib/api-token';
 import API from '@/services/api';
 import authenticationService from '@/services/authentication';
 import { Funder } from '@/types/api/funder';
@@ -66,7 +67,13 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         const { accessToken: apiToken } = user;
         newToken.accessToken = apiToken;
+        newToken.accessTokenExpires = getApiTokenExpiry(apiToken);
         newToken.user = user;
+      }
+
+      // next-auth clears the session cookie when this callback throws.
+      if (isApiTokenExpired(newToken.accessTokenExpires)) {
+        throw new Error('API token expired');
       }
 
       return newToken;

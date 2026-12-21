@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 
 import { NextRequestWithAuth, withAuth } from 'next-auth/middleware';
 
+import { isApiTokenExpired } from '@/lib/api-token';
+
 const PRIVATE_PAGES = /^(\/auth(?!\/signin|\/signup|\/forgot-password|\/change-password))/;
 
 export const isPrivatePath = (pathname: string) => {
@@ -13,6 +15,9 @@ export default function middleware(req: NextRequestWithAuth) {
     return withAuth(req, {
       pages: {
         signIn: '/auth/signin',
+      },
+      callbacks: {
+        authorized: ({ token }) => !!token && !isApiTokenExpired(token.accessTokenExpires),
       },
     });
   }
