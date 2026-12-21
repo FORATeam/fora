@@ -63,7 +63,8 @@ RSpec.describe "API V1 Members", type: :request do
           last_name: {type: :string, nullable: true},
           email: {type: :string, nullable: true},
           password: {type: :string, nullable: true},
-          password_confirmation: {type: :string, nullable: true}
+          password_confirmation: {type: :string, nullable: true},
+          current_password: {type: :string, nullable: true, description: "Required when changing email or password"}
         }
       }
       parameter name: "fields[member]", in: :query, type: :string, description: "Get only required fields. Use comma to separate multiple fields", required: false
@@ -81,7 +82,8 @@ RSpec.describe "API V1 Members", type: :request do
           {
             first_name: "New",
             last_name: "Name",
-            email: "new@email.test"
+            email: "new@email.test",
+            current_password: "SuperSecret1234"
           }
         end
 
@@ -96,7 +98,8 @@ RSpec.describe "API V1 Members", type: :request do
           let(:member_params) do
             {
               password: "NewPassword123456",
-              password_confirmation: "NewPassword123456"
+              password_confirmation: "NewPassword123456",
+              current_password: "SuperSecret1234"
             }
           end
 
@@ -113,11 +116,28 @@ RSpec.describe "API V1 Members", type: :request do
         let(:Authorization) { "Bearer #{JWTAuth.encode(member)}" }
         let(:member_params) do
           {
-            email: "invalid-email"
+            email: "invalid-email",
+            current_password: "SuperSecret1234"
           }
         end
 
         run_test!
+
+        context "when changing password with a wrong current password" do
+          let!(:old_password) { member.encrypted_password }
+          let(:member_params) do
+            {
+              password: "NewPassword123456",
+              password_confirmation: "NewPassword123456",
+              current_password: "WrongPassword123"
+            }
+          end
+
+          it "keeps the old password" do
+            expect(response).to have_http_status(:unprocessable_entity)
+            expect(member.reload.encrypted_password).to eq(old_password)
+          end
+        end
       end
     end
   end

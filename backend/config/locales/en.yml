@@ -175,6 +175,7 @@ en:
   api:
     errors:
       missing_mandatory_param: "Parameter %{name} is mandatory!"
+      invalid_current_password: "Current password is invalid"
   backoffice:
     actions:
       show: Show
