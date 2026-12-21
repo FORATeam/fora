@@ -12,7 +12,7 @@ FactoryBot.define do
     end
     sequence(:initial_funded_year) do |n|
       Faker::Config.random = Random.new(n)
-      Faker::Date.between(from: 5.years.ago, to: Date.today).year
+      Faker::Date.between(from: Date.new(2020, 4, 3), to: Date.new(2025, 4, 3)).year
     end
     sequence(:submitting_organization_contact_name) do |n|
       Faker::Config.random = Random.new(n)
