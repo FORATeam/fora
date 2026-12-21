@@ -1,6 +1,6 @@
 import Icon from 'components/icon';
 
-import DOWNLOAD_SVG from 'svgs/ui/download.svg';
+import DOWNLOAD_SVG from 'svgs/ui/download.svg?sprite';
 
 const ITEMS = [
   {

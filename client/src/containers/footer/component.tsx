@@ -36,13 +36,7 @@ const Footer = () => {
             <div className="flex flex-col justify-between space-y-10 md:flex-row md:space-y-0">
               <div className="flex flex-col items-center justify-between space-y-10 md:flex-row md:items-start md:space-y-0 md:space-x-20">
                 <Link href="/">
-                  <Image
-                    src={`${process.env.NEXT_PUBLIC_BASE_PATH}${LOGO_MONOCHROME_SVG}`}
-                    alt="Logo"
-                    width={122}
-                    height={56}
-                    priority
-                  />
+                  <Image src={LOGO_MONOCHROME_SVG} alt="Logo" width={122} height={56} priority />
                 </Link>
 
                 <nav className="flex">
