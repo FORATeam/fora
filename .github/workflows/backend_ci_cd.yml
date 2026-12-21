@@ -10,7 +10,7 @@ on:
 jobs:
   tests:
     name: Run backend tests
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     env:
       DATABASE_NAME: fora_test
       DATABASE_PASSWORD: postgres
@@ -35,15 +35,12 @@ jobs:
 
     steps:
       - name: Checkout️
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Install PostgreSQL client
         run: |
-          sudo apt update
-          sudo bash -c "echo deb https://apt-archive.postgresql.org/pub/repos/apt bionic-pgdg main >> /etc/apt/sources.list.d/pgdg.list"
-          wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
           sudo apt-get update
-          sudo apt-get -yqq install libpq-dev postgresql-client-14
+          sudo apt-get -yqq install libpq-dev postgresql-client
 
       - name: Install ruby + gems
         uses: ruby/setup-ruby@v1
@@ -54,14 +51,13 @@ jobs:
 
       - name: Cache Node Modules
         id: cache-node-modules
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
-          path: node_modules
-          key: node-modules-${{ hashFiles('yarn.lock') }}
-          working-directory: backend
-          
+          path: backend/node_modules
+          key: node-modules-${{ hashFiles('backend/yarn.lock') }}
+
       - name: Install Node Dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache-node-modules.outputs.cache-hit != 'true'
         working-directory: backend
         run: yarn install --frozen-lockfile
 
@@ -77,11 +73,11 @@ jobs:
 
   ruby_linter:
     name: Run backend rubocop
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout️
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       
       - name: Install ruby + gems
         uses: ruby/setup-ruby@v1
@@ -96,11 +92,11 @@ jobs:
 
   security:
     name: Run backend security
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout️
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         
       - name: Install ruby + gems
         uses: ruby/setup-ruby@v1
@@ -121,12 +117,12 @@ jobs:
     name: Deploy backend app
 #    if: (github.head_ref || github.ref_name) == 'main' || (github.head_ref || github.ref_name) == 'staging'
     if: (github.head_ref || github.ref_name) == 'staging'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     needs: [ruby_linter, security, tests]
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v1
+        uses: actions/checkout@v7
 
       - name: Install ruby + gems
         uses: ruby/setup-ruby@v1
@@ -138,8 +134,7 @@ jobs:
       - name: Extract branch name
         shell: bash
         run: |
-          echo "##[set-output name=branch;]$(echo ${GITHUB_REF#refs/heads/})"
-          echo "##[set-output name=branch-upper;]$(echo ${GITHUB_REF#refs/heads/} | tr a-z A-Z )"
+          echo "branch=${GITHUB_REF#refs/heads/}" >> "$GITHUB_OUTPUT"
         id: extract_branch
 
       - name: Deploy using capistrano
