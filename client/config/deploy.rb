@@ -2,7 +2,7 @@
 lock '~> 3.17.0'
 
 set :application, 'fora-client'
-set :repo_url, 'https://github.com/Vizzuality/fora.git'
+set :repo_url, 'https://github.com/FORATeam/fora.git'
 set :repo_tree, 'client'
 set :deploy_to, '/var/www/fora-client'
 set :nvm_type, :user
