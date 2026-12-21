@@ -1,16 +1,21 @@
 import { QueryClient } from '@tanstack/react-query';
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      select: (data: any) => {
-        return data.data;
+const makeQueryClient = () =>
+  new QueryClient({
+    defaultOptions: {
+      queries: {
+        select: (data: any) => {
+          return data.data;
+        },
+        structuralSharing: false,
       },
-      structuralSharing: false,
     },
-  },
-});
+  });
 
+let browserQueryClient: QueryClient | undefined;
+
+// Server renders get their own client because dehydrate() serialises the whole cache.
 export function getQueryClient() {
-  return queryClient;
+  if (typeof window === 'undefined') return makeQueryClient();
+  return (browserQueryClient ??= makeQueryClient());
 }
