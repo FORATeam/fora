@@ -13,6 +13,8 @@ module API
       end
 
       def update
+        verify_current_password! if credentials_change?
+
         if current_member.update(member_params)
           render json: API::V1::MemberSerializer.new(
             current_member,
@@ -36,6 +38,16 @@ module API
       end
 
       private
+
+      def credentials_change?
+        member_params.key?(:password) || (member_params.key?(:email) && member_params[:email] != current_member.email)
+      end
+
+      def verify_current_password!
+        return if current_member.valid_password?(params[:current_password].to_s)
+
+        raise API::UnprocessableEntityError, I18n.t("api.errors.invalid_current_password")
+      end
 
       def member_params
         p = params.permit :first_name, :last_name, :email, :password, :password_confirmation

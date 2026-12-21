@@ -22,9 +22,15 @@ RSpec.describe JWTAuth do
       expect(member_from_token).to be_nil
     end
 
+    it "returns nil after the member changes password" do
+      token = described_class.encode member
+      member.update! password: "NewPassword123456", password_confirmation: "NewPassword123456"
+      expect(described_class.decode(token)).to be_nil
+    end
+
     it "returns nil if token is expired" do
       token = described_class.encode member
-      travel 2.weeks do
+      travel 25.hours do
         member_from_token = described_class.decode(token)
         expect(member_from_token).to be_nil
       end

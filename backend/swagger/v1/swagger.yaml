@@ -3411,6 +3411,10 @@ paths:
                 password_confirmation:
                   type: string
                   nullable: true
+                current_password:
+                  type: string
+                  nullable: true
+                  description: Required when changing email or password
   "/api/v1/member/sign_in":
     post:
       summary: Returns member access token
