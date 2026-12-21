@@ -2,7 +2,7 @@
 lock "~> 3.17.0"
 
 set :application, "fora-backend"
-set :repo_url, "https://github.com/Vizzuality/fora.git"
+set :repo_url, "https://github.com/FORATeam/fora.git"
 set :repo_tree, "backend"
 set :deploy_to, "/var/www/fora-backend"
 
