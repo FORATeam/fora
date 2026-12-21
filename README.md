@@ -17,3 +17,6 @@ Deploying both `client` and `backend` application to a server can be done using 
 which is already configured. There are preconfigured [Github Actions](https://github.com/features/actions) that will
 automatically deploy both applications from key branches (`staging` and `main`) to their corresponding server
 environments (`staging` and `production`).
+
+Actions in the workflows are pinned to full commit SHAs, with the release tag in a trailing comment. Pin new actions the
+same way; Dependabot opens a monthly PR to update them.
