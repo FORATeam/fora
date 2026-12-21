@@ -1,5 +1,5 @@
 # Install dependencies only when needed
-FROM node:22.11.0-alpine AS deps
+FROM node:22.24.0-alpine AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 #RUN apk add --no-cache libc6-compat git
 
@@ -20,7 +20,7 @@ RUN pnpm install --prod --frozen-lockfile
 # RUN npm ci
 
 # Rebuild the source code only when needed
-FROM node:22.11.0-alpine AS builder
+FROM node:22.24.0-alpine AS builder
 WORKDIR /app
 RUN corepack enable
 
@@ -35,7 +35,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 RUN pnpm build
 
 # Production image, copy all the files and run next
-FROM node:22.11.0-alpine AS runner
+FROM node:22.24.0-alpine AS runner
 RUN corepack enable
 WORKDIR /app
 
