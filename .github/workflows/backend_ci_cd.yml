@@ -117,7 +117,9 @@ jobs:
     env:
       RAILS_ENV: staging
       BUNDLE_WITHOUT: development:test
-      PASSENGER_VERSION: 6.3.0
+      # Keep in step with the servers. They run a release older than 6.0.24, which fails to boot
+      # apps whose lockfile pins default gems such as base64.
+      PASSENGER_VERSION: 6.0.23
       DATABASE_NAME: fora_staging
       DATABASE_PASSWORD: postgres
       DATABASE_USER: postgres
