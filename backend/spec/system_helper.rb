@@ -4,7 +4,7 @@ require "rails_helper"
 Capybara.default_max_wait_time = 5
 Capybara.default_normalize_ws = true
 
-Capybara.register_driver(:cuprite) do |app|
+Capybara.register_driver(:fora_cuprite) do |app|
   Capybara::Cuprite::Driver.new(
     app,
     window_size: [1200, 800],
@@ -19,8 +19,8 @@ Capybara.register_driver(:cuprite) do |app|
   )
 end
 
-# Configure Capybara to use :cuprite driver by default
-Capybara.default_driver = Capybara.javascript_driver = :cuprite
+# Not named :cuprite because Rails `driven_by :cuprite` re-registers that name with default options.
+Capybara.default_driver = Capybara.javascript_driver = :fora_cuprite
 
 RSpec.configure do |config|
   config.include CupriteHelpers, type: :system
