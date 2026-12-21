@@ -1,6 +1,15 @@
-const apiOrigin = process.env.NEXT_PUBLIC_API_URL
-  ? new URL(process.env.NEXT_PUBLIC_API_URL).origin
-  : '';
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
+  ? new URL(process.env.NEXT_PUBLIC_API_URL)
+  : undefined;
+const apiOrigin = apiUrl?.origin ?? '';
+
+// Uploaded logos are ActiveStorage URLs under the backend root, which is the API URL without its /api/vN suffix.
+const uploadsPattern = apiUrl && {
+  protocol: apiUrl.protocol.replace(':', ''),
+  hostname: apiUrl.hostname,
+  port: apiUrl.port,
+  pathname: `${apiUrl.pathname.replace(/\/api\/v\d+\/?$/, '')}/rails/active_storage/**`,
+};
 
 // Inline bootstrap script rendered by next-plausible; update the hash if the package changes it.
 const plausibleInitHash = "'sha256-/6SBPqW+GW+//4nlXX6Y1nR9dWlh0gsQJ6KK71djH6A='";
@@ -36,12 +45,7 @@ const nextConfig = {
   basePath: process.env.NEXT_PUBLIC_BASE_PATH,
   poweredByHeader: false,
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'staging.fora.dev-vizzuality.com',
-      },
-    ],
+    remotePatterns: uploadsPattern ? [uploadsPattern] : [],
   },
   output: 'standalone',
   webpack(config) {
