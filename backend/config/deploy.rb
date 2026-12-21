@@ -29,6 +29,6 @@ set :rbenv_type, :user
 set :rbenv_ruby, "3.1.2"
 
 set :default_env, {
-  PATH: "$HOME/.nvm/versions/node/v16.14.2/bin/:$PATH",
+  PATH: "$HOME/.nvm/versions/node/v22.24.0/bin/:$PATH",
   NODE_ENVIRONMENT: "production"
 }
