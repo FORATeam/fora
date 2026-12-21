@@ -209,6 +209,12 @@ jobs:
     if: (github.head_ref || github.ref_name) == 'staging'
     runs-on: ubuntu-24.04
     needs: [ruby_linter, security, tests, staging_boot]
+    environment: staging
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-staging-server
+      cancel-in-progress: false
 
     steps:
       - name: Checkout code
@@ -221,16 +227,19 @@ jobs:
           bundler-cache: true
           working-directory: backend
 
-      - name: Extract branch name
-        shell: bash
-        run: |
-          echo "branch=${GITHUB_REF#refs/heads/}" >> "$GITHUB_OUTPUT"
-        id: extract_branch
-
       - name: Deploy using capistrano
-        uses: miloserdow/capistrano-deploy@master
-        with:
-          working-directory: backend
-          target: ${{ steps.extract_branch.outputs.branch == 'main' && 'production' || steps.extract_branch.outputs.branch }}
-          deploy_key: ${{ secrets.DEPLOY_KEY_PASSWORD }}
-          enc_rsa_key_val: ${{ secrets.DEPLOY_ENC_KEY }}
+        working-directory: backend
+        env:
+          DEPLOY_KEY_PASSWORD: ${{ secrets.DEPLOY_KEY_PASSWORD }}
+          DEPLOY_ENC_KEY: ${{ secrets.DEPLOY_ENC_KEY }}
+          TARGET: ${{ github.ref_name == 'main' && 'production' || github.ref_name }}
+        run: |
+          umask 077
+          key_dir="$(mktemp -d "$RUNNER_TEMP/deploy-key.XXXXXX")"
+          printf '%s' "$DEPLOY_ENC_KEY" > "$key_dir/id_rsa_enc"
+          openssl enc -d -aes-256-cbc -md sha512 -salt -pbkdf2 -a \
+            -in "$key_dir/id_rsa_enc" -out "$key_dir/id_rsa" -pass env:DEPLOY_KEY_PASSWORD
+          eval "$(ssh-agent -s)"
+          ssh-add "$key_dir/id_rsa"
+          rm -rf "$key_dir"
+          bundle exec cap "$TARGET" deploy
