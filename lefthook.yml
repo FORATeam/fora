@@ -7,7 +7,7 @@
 #   commands:
 #     packages-audit:
 #       tags: frontend security
-#       run: yarn audit
+#       run: pnpm audit --prod
 #     gems-audit:
 #       tags: backend security
 #       run: bundle audit
@@ -18,8 +18,8 @@ pre-commit:
     eslint:
       root: "client/"
       glob: "*.{js,ts,jsx,tsx}"
-      run: yarn lint {staged_files}
+      run: pnpm lint {staged_files}
     types:
       root: "client/"
       glob: "*.{js,ts,jsx,tsx}"
-      run: yarn check-types
+      run: pnpm check-types
