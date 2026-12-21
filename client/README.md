@@ -94,6 +94,13 @@ Here's a step by step guide on how to address vulnerabilities found in productio
 	- The tool might also not be able to fix the vulnerability. If so, continue with the steps below.
 5. If the action fails, then you will have to manually update the dependencies until the vulnerability is solved
 
+## Security headers
+
+Production builds send security headers from `headers()` in [`next.config.js`](next.config.js). The Content Security
+Policy is sent as `Content-Security-Policy-Report-Only` for now: browsers log violations in the console without blocking
+anything. When adding a script, font, image or API call from a new origin, add that origin to the matching directive
+and check the console for `[Report Only]` messages.
+
 ## Env variables
 
 | Variable name              | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                        Default value |
