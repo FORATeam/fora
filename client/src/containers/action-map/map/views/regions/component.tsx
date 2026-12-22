@@ -9,7 +9,7 @@ import { useAppSelector } from 'store/hooks';
 import rewind from '@turf/rewind';
 import CHROMA from 'chroma-js';
 import { geoCentroid } from 'd3-geo';
-import type { Feature, MultiPolygon, Polygon } from 'geojson';
+import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import { max, min } from 'lodash';
 
 import { MAP_RAMP } from 'constants/colors';
@@ -70,7 +70,7 @@ const RegionsView = ({ data, onClick, onMouseEnter, onMouseLeave, onMouseMove }:
   );
 
   const { geographies } = useGeographies({
-    geography: GEOJSON_DATA,
+    geography: GEOJSON_DATA as FeatureCollection,
     // geography:
     //   'https://staging.fora.dev-vizzuality.com/sub-path/backend/api/v1/subgeographics/geojson?filter[geographic]=regions',
 

@@ -9,6 +9,7 @@ import { useAppSelector } from 'store/hooks';
 import rewind from '@turf/rewind';
 import CHROMA from 'chroma-js';
 import { geoCentroid } from 'd3-geo';
+import type { FeatureCollection } from 'geojson';
 import { max, min } from 'lodash';
 
 import { MAP_RAMP } from 'constants/colors';
@@ -71,7 +72,7 @@ const StatesView = ({ data, onClick, onMouseEnter, onMouseLeave, onMouseMove }: 
   );
 
   const { geographies } = useGeographies({
-    geography: GEOJSON_DATA,
+    geography: GEOJSON_DATA as FeatureCollection,
     parseGeographies,
   });
 
