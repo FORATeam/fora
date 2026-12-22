@@ -104,6 +104,31 @@ resource "aws_security_group_rule" "world_egress" {
   security_group_id = aws_security_group.site_server_world_egress_security_group.id
 }
 
+# Lets the SSM agent register the instance, so people can reach it through Session Manager without an open SSH port.
+resource "aws_iam_role" "server" {
+  name = "${var.project}-server-${var.environment}"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Principal = { Service = "ec2.amazonaws.com" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+  tags = var.tags
+}
+
+resource "aws_iam_role_policy_attachment" "server_ssm" {
+  role       = aws_iam_role.server.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
+resource "aws_iam_instance_profile" "server" {
+  name = "${var.project}-server-${var.environment}"
+  role = aws_iam_role.server.name
+  tags = var.tags
+}
+
 resource "aws_instance" "server" {
   ami               = var.site_server_ami
   availability_zone = var.availability_zone
@@ -116,6 +141,7 @@ resource "aws_instance" "server" {
   aws_security_group.site_server_world_egress_security_group.id], var.security_group_ids)
   associate_public_ip_address = true
   user_data                   = var.user_data
+  iam_instance_profile        = aws_iam_instance_profile.server.name
 
   root_block_device {
     volume_size = var.disk_size
