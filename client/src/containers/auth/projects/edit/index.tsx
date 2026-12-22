@@ -34,7 +34,7 @@ export default function EditProject() {
     mutationFn: (data: FormData) => {
       return API.request<{ data: Project }>({
         method: 'PUT',
-        url: `/members/projects/${id}`,
+        url: `/members/projects/${encodeURIComponent(id)}`,
         data: data,
         headers: {
           'Content-Type': 'multipart/form-data',

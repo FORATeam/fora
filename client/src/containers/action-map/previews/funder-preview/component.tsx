@@ -12,6 +12,7 @@ import { SCOPES } from 'constants/scopes';
 
 import InfoCard from 'containers/details/info-card';
 
+import { getExternalHref } from '@/lib/links';
 import Button from 'components/button';
 import Loading from 'components/loading';
 
@@ -103,7 +104,7 @@ const FunderPreview = () => {
               </div>
             </div>
             <p className="font-semibold underline">
-              <a href={website} target="_blank" rel="noopener noreferrer">
+              <a href={getExternalHref(website)} target="_blank" rel="noopener noreferrer">
                 {website}
               </a>
             </p>

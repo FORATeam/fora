@@ -34,7 +34,7 @@ export const fetchFunders = (params: ParamsProps) => {
 export const fetchFunder = (id: string) =>
   API.request({
     method: 'GET',
-    url: `/funders/${id}`,
+    url: `/funders/${encodeURIComponent(id)}`,
     params: jsonAPIAdapter({
       includes:
         'subgeographic_ancestors,primary_office_state,primary_office_country,projects,projects.subgeographics',

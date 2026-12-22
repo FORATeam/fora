@@ -5,7 +5,8 @@ import { auth } from 'pages/api/auth/[...nextauth]';
 export function withAuth(gssp?: GetServerSideProps) {
   return async (context: GetServerSidePropsContext) => {
     const session = await auth(context.req, context.res);
-    const isPublicRoute = context.req.url?.includes('/auth/');
+    // resolvedUrl has no basePath and is the page path for client-side navigations too, not the /_next/data URL.
+    const isPublicRoute = context.resolvedUrl.split('?')[0].startsWith('/auth/');
 
     if (!session && !isPublicRoute) {
       // Protected route without session -> redirect to signin

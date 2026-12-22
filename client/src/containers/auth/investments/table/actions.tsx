@@ -15,7 +15,7 @@ export default function InvestmentActions({ investmentId }: { investmentId: stri
     mutationFn: () => {
       return API.request({
         method: 'DELETE',
-        url: `/members/investments/${investmentId}`,
+        url: `/members/investments/${encodeURIComponent(investmentId)}`,
         data: null,
         headers: {
           'Content-Type': 'application/json',

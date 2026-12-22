@@ -26,7 +26,7 @@ export default function EditInvestment() {
     queryFn: () =>
       API.request<Investment>({
         method: 'GET',
-        url: `/members/investments/${id}`,
+        url: `/members/investments/${encodeURIComponent(id)}`,
         headers: {
           Authorization: `Bearer ${session?.accessToken}`,
         },
@@ -48,7 +48,7 @@ export default function EditInvestment() {
     mutationFn: (data: InvestmentSchema & { subgeographic_ids: string[] }) => {
       return API.request<{ data: Investment }>({
         method: 'PUT',
-        url: `/members/investments/${id}`,
+        url: `/members/investments/${encodeURIComponent(id)}`,
         data: data,
         headers: {
           'Content-Type': 'application/json',

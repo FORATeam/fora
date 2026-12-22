@@ -16,6 +16,7 @@ import { SCOPES } from 'constants/scopes';
 
 import InfoCard from 'containers/details/info-card';
 
+import { getMailtoHref } from '@/lib/links';
 import Button from 'components/button';
 
 import Address from './address';
@@ -154,7 +155,7 @@ const FunderOverview = () => {
                 type="button"
                 size="base"
                 theme="black-alt"
-                href={`mailto:${email}?subject=Hi ${name}`}
+                href={getMailtoHref(email, `Hi ${name}`)}
                 onClick={() => {
                   plausible('Profile - Contact funder', {
                     props: {
