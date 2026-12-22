@@ -7,7 +7,7 @@ import Icon from 'components/icon';
 import Loading from 'components/loading';
 import Tooltip from 'components/tooltip';
 
-import INFO_SVG from 'svgs/ui/info.svg?sprite';
+import INFO_SVG from 'svgs/ui/info.svg?react';
 
 const WidgetTotal = ({ slug, config, query }: Widget) => {
   const { data, isFetching, isFetched } = query;

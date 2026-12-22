@@ -8,7 +8,7 @@ import Icon from 'components/icon';
 import Modal from 'components/modal';
 import Tooltip from 'components/tooltip';
 
-import INFO_SVG from 'svgs/ui/info.svg?sprite';
+import INFO_SVG from 'svgs/ui/info.svg?react';
 
 import type { FilterTriggerProps } from './types';
 

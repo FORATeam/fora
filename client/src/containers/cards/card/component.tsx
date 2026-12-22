@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import Icon from '@/components/icon';
 import { useAreas } from '@/hooks/areas';
-import LOCATION_SVG from '@/svgs/ui/location.svg?sprite';
+import LOCATION_SVG from '@/svgs/ui/location.svg?react';
 import { Funder } from '@/types/api/funder';
 import { Project } from '@/types/api/project';
 

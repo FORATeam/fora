@@ -3,7 +3,7 @@ import React from 'react';
 import Icon from 'components/icon';
 import Loading from 'components/loading';
 
-import CLOSE_SVG from 'svgs/ui/close.svg?sprite';
+import CLOSE_SVG from 'svgs/ui/close.svg?react';
 
 import type { FilterSelectionProps } from './types';
 

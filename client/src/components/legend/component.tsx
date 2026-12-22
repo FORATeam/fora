@@ -4,7 +4,7 @@ import cx from 'classnames';
 
 import Icon from 'components/icon';
 
-import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?sprite';
+import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?react';
 
 import SortableList from './sortable/list';
 import type { LegendProps } from './types';

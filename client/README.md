@@ -48,6 +48,23 @@ pnpm settings live in [`pnpm-workspace.yaml`](pnpm-workspace.yaml), not in `.npm
 - pnpm does not install versions published less than a day ago, and rejects lockfiles that contain them. If an install
   fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` right after a bump, wait until the version is a day old.
 
+### Icons
+
+Import an SVG with the `?react` query to get a React component, and render it with the `Icon` component:
+
+```tsx
+import Icon from 'components/icon';
+
+import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?react';
+
+<Icon icon={CHEVRON_DOWN_SVG} className="h-3 w-3" />;
+```
+
+`Icon` sizes the icon with `className` and colours it with the text colour (`fill-current`). The SVG is inlined as
+written, so ids inside it must be unique across icons. Plain SVG imports, without the query, stay image URLs.
+[`loaders/svg-component.js`](loaders/svg-component.js) does the conversion in Next.js; `vite-plugin-svgr` does the same
+in the unit tests.
+
 ## Learn More
 
 To learn more about this project, take a look at the following resources:

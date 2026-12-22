@@ -14,7 +14,7 @@ import { Funder } from '@/types/api/funder';
 import { Project } from '@/types/api/project';
 import Icon from 'components/icon';
 
-import CHEVRON_RIGHT_SVG from 'svgs/ui/chevron-right.svg?sprite';
+import CHEVRON_RIGHT_SVG from 'svgs/ui/chevron-right.svg?react';
 
 import type { SimilarsSectionProps } from '../component';
 

@@ -10,8 +10,8 @@ import Icon from 'components/icon';
 import Loading from 'components/loading';
 import Modal from 'components/modal';
 
-import DOWNLOAD_SVG from 'svgs/ui/download.svg?sprite';
-import INFO_SVG from 'svgs/ui/info.svg?sprite';
+import DOWNLOAD_SVG from 'svgs/ui/download.svg?react';
+import INFO_SVG from 'svgs/ui/info.svg?react';
 
 export interface WidgetToolbarProps extends Widget {
   toolbar: {

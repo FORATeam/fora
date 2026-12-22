@@ -8,8 +8,8 @@ import THEME from 'components/forms/select/constants/theme';
 import Icon from 'components/icon';
 import Loading from 'components/loading';
 
-import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?sprite';
-import CHEVRON_UP_SVG from 'svgs/ui/chevron-up.svg?sprite';
+import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?react';
+import CHEVRON_UP_SVG from 'svgs/ui/chevron-up.svg?react';
 
 import type { SingleSelectProps } from './types';
 

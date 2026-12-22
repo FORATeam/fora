@@ -12,7 +12,7 @@ import { Select } from 'components/forms';
 import Icon from 'components/icon/component';
 import Modal from 'components/modal/component';
 
-import INFO_SVG from 'svgs/ui/info.svg?sprite';
+import INFO_SVG from 'svgs/ui/info.svg?react';
 
 const ReportHeader = () => {
   const { data: yearsData } = useReportYears();
