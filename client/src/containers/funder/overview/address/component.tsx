@@ -4,6 +4,8 @@ import { useRouter } from 'next/router';
 
 import { useFunder } from 'hooks/funders';
 
+import { getExternalHref } from '@/lib/links';
+
 const FunderAddress = () => {
   const { query } = useRouter();
   const { id: funderId } = query;
@@ -31,7 +33,7 @@ const FunderAddress = () => {
       </div>
 
       <p className="font-semibold underline">
-        <a href={website} target="_blank" rel="noopener noreferrer">
+        <a href={getExternalHref(website)} target="_blank" rel="noopener noreferrer">
           {website}
         </a>
       </p>

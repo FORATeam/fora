@@ -33,7 +33,7 @@ export const getServerSideProps = async (context) => {
     queryFn: () =>
       API.request<{ data: Investment }>({
         method: 'GET',
-        url: `/members/investments/${id}`,
+        url: `/members/investments/${encodeURIComponent(id)}`,
         headers: {
           Authorization: `Bearer ${session?.accessToken}`,
         },

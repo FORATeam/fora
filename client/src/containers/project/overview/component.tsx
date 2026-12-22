@@ -15,6 +15,8 @@ import { SCOPES } from 'constants/scopes';
 
 import InfoCard from 'containers/details/info-card';
 
+import { getExternalHref } from '@/lib/links';
+
 const ProjectOverview = () => {
   const { query } = useRouter();
   const { id: projectId } = query;
@@ -144,7 +146,7 @@ const ProjectOverview = () => {
 
             {website && (
               <p className="font-semibold underline">
-                <a target="_blank" rel="noopener noreferrer" href={website}>
+                <a target="_blank" rel="noopener noreferrer" href={getExternalHref(website)}>
                   {website}
                 </a>
               </p>

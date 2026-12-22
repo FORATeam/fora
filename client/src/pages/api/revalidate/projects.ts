@@ -14,7 +14,7 @@ async function isProjectOwner(req: NextApiRequest, res: NextApiResponse, id: str
   try {
     await API.request({
       method: 'GET',
-      url: `/members/projects/${id}`,
+      url: `/members/projects/${encodeURIComponent(id)}`,
       headers: { Authorization: `Bearer ${session.accessToken}` },
     });
     return true;

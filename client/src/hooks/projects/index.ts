@@ -34,7 +34,7 @@ export const fetchProjects = async (params: ParamsProps) => {
 export const fetchProject = (id: string) =>
   API.request({
     method: 'GET',
-    url: `/projects/${id}`,
+    url: `/projects/${encodeURIComponent(id)}`,
     params: jsonAPIAdapter({
       includes: 'subgeographic_ancestors,funders,funders.subgeographics',
     }),

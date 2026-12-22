@@ -24,3 +24,7 @@ export default function middleware(req: NextRequestWithAuth) {
 
   return NextResponse.next();
 }
+
+export const config = {
+  matcher: '/auth/:path*',
+};

@@ -30,14 +30,14 @@ export const fetchWidgets = (params?: ParamsProps) => {
 export const fetchWidget = (slug: string, params?: ParamsProps) =>
   API.request({
     method: 'GET',
-    url: `/widgets/${slug}`,
+    url: `/widgets/${encodeURIComponent(slug)}`,
     params: jsonAPIAdapter(params),
   }).then((response) => response.data);
 
 export const downloadWidget = (slug: string, params?: ParamsProps) =>
   API.request({
     method: 'GET',
-    url: `/widgets/${slug}/download`,
+    url: `/widgets/${encodeURIComponent(slug)}/download`,
     params: jsonAPIAdapter(params),
   }).then((response) => new Blob([response.data], { type: 'text/csv' }));
 
