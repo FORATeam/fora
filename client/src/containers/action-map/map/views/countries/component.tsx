@@ -6,6 +6,7 @@ import { useAppSelector } from 'store/hooks';
 
 import rewind from '@turf/rewind';
 import CHROMA from 'chroma-js';
+import type { FeatureCollection } from 'geojson';
 import { max, min } from 'lodash';
 
 import { useSubGeographics } from 'hooks/geographics';
@@ -59,7 +60,7 @@ const CountriesView = ({ data, onClick, onMouseEnter, onMouseLeave, onMouseMove 
     [data, subgeographics],
   );
   const { geographies } = useGeographies({
-    geography: DATA,
+    geography: DATA as FeatureCollection,
     parseGeographies,
   });
 

@@ -3,6 +3,7 @@ import React, { useCallback } from 'react';
 import { useGeographies, Geography } from 'react-simple-maps';
 
 import rewind from '@turf/rewind';
+import type { FeatureCollection } from 'geojson';
 
 import DATA from './data.json';
 
@@ -16,7 +17,7 @@ const NationalView = () => {
   }, []);
 
   const { geographies } = useGeographies({
-    geography: DATA,
+    geography: DATA as FeatureCollection,
     parseGeographies,
   });
 
@@ -28,24 +29,10 @@ const NationalView = () => {
           key={geo.rsmKey}
           geography={geo}
           style={{
-            default: {
-              fill: '#e3ebc4',
-              stroke: '#FFF',
-              strokeWidth: 0.75,
-              outline: 'none',
-            },
-            hover: {
-              fill: '#e3ebc4',
-              stroke: '#FFF',
-              strokeWidth: 0.75,
-              outline: 'none',
-            },
-            pressed: {
-              fill: '#e3ebc4',
-              stroke: '#FFF',
-              strokeWidth: 0.75,
-              outline: 'none',
-            },
+            fill: '#e3ebc4',
+            stroke: '#FFF',
+            strokeWidth: 0.75,
+            outline: 'none',
           }}
         />
       ))}

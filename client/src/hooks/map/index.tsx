@@ -1,9 +1,13 @@
+import type { ComposableMapProps } from 'react-simple-maps';
+
 import { geoAlbersUsaTerritories } from './albers-usa';
 import type { UseMapProjectionProps } from './types';
 
 const proj = geoAlbersUsaTerritories().scale(1050).translate([400, 250]);
 
-export function useMapProjection({ view = 'regions' }: UseMapProjectionProps) {
+export function useMapProjection({
+  view = 'regions',
+}: UseMapProjectionProps): Pick<ComposableMapProps, 'projection' | 'projectionConfig'> {
   switch (view) {
     case 'regions':
       return {
