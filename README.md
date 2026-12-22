@@ -22,11 +22,11 @@ The client deploy only runs after the `Client checks` job (type check, lint with
 `Client dependency audit` job pass. The audit fails on moderate, high and critical advisories in any dependency,
 development ones included; low ones only show up in its summary.
 
-Deploy jobs reach the server over SSH. Each one assumes an AWS role through GitHub's OIDC provider (defined in
-`infrastructure/github_actions.tf`), opens port 22 on the server's security group to its runner's IP with
-`.github/scripts/runner-ssh-access.sh`, and closes it again when the job ends. The `staging` environment holds the
-secrets the jobs need: `DEPLOY_SSH_ROLE_ARN`, `DEPLOY_SSH_SECURITY_GROUP_ID`, `DEPLOY_ENC_KEY` and
-`DEPLOY_KEY_PASSWORD`.
+Port 22 on the server is closed to the internet. Deploy jobs reach the server over SSH: each one assumes an AWS role
+through GitHub's OIDC provider (defined in `infrastructure/github_actions.tf`), opens port 22 on the server's security
+group to its runner's IP with `.github/scripts/runner-ssh-access.sh`, and closes it again when the job ends. The
+`staging` environment holds the secrets the jobs need: `DEPLOY_SSH_ROLE_ARN`, `DEPLOY_SSH_SECURITY_GROUP_ID`,
+`DEPLOY_ENC_KEY` and `DEPLOY_KEY_PASSWORD`.
 
 People reach the server through AWS Systems Manager instead of a public SSH port. With the AWS CLI, the
 [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html)

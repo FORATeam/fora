@@ -1,6 +1,6 @@
 #
 # Site Server Security Groups
-# SSH access to and from the world
+# SSH access, with no ingress rule: GitHub Actions deploys add one for their runner (see github_actions.tf)
 # HTTP(S) access from the world
 #
 resource "aws_security_group" "site_server_ssh_security_group" {
@@ -18,15 +18,6 @@ resource "aws_security_group" "site_server_ssh_security_group" {
   lifecycle {
     create_before_destroy = true
   }
-}
-
-resource "aws_security_group_rule" "ssh_ingress" {
-  type      = "ingress"
-  from_port = 22
-  to_port   = 22
-  protocol  = "tcp"
-  cidr_blocks = ["0.0.0.0/0"]
-  security_group_id = aws_security_group.site_server_ssh_security_group.id
 }
 
 resource "aws_security_group_rule" "ssh_egress" {
