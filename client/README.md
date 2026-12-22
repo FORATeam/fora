@@ -104,15 +104,12 @@ are configured in this repository and are displayed to the administrators.
 When vulnerabilities are detected, a warning message is displayed at the top of the repository. The list of alerts can
 be found in the Dependabot alerts page.
 
-Here's a step by step guide on how to address vulnerabilities found in production code:
+The CI audit runs `pnpm audit --audit-level=moderate` and blocks the client deploy while any dependency, development
+ones included, has a moderate or higher advisory. Here's a step by step guide on how to address them:
 
 1. Go to the Dependabot alerts page and locate the front-end vulnerability to address
-2. Identify if the vulnerability affects production code:
-	- To do so run `pnpm audit --prod`
-	- If the dependency is _not_ listed by this command, then the vulnerability only affects development code. You can
-	  dismiss the alert on GitHub as “Vulnerable code is not actually used” in the top right corner of the vulnerability
-	  page.
-	- If the dependency _is_ listed, follow the steps below.
+2. Check whether it reaches production code with `pnpm audit --prod`. A development-only vulnerability is lower risk,
+   but it still blocks the deploy, so fix it with the same steps.
 3. On the vulnerability page, click the “Create Dependabot security update” button
 	- This will create a Pull Request with a fix for the vulnerability. If GitHub can generate this PR, then you can
 	  merge and the security alert will disappear.
@@ -123,6 +120,8 @@ Here's a step by step guide on how to address vulnerabilities found in productio
 	- If the patched version is a new major, check that the packages depending on it still work. If they don't, continue
 	  with the steps below.
 5. If the action fails, then you will have to manually update the dependencies until the vulnerability is solved
+6. If no fix exists yet, add the advisory's GHSA id to `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`, with a
+   comment explaining why it is safe to ignore, and remove it once a fix ships
 
 ## Security headers
 
