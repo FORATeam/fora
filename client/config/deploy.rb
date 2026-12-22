@@ -1,5 +1,5 @@
 # config valid for current version and patch releases of Capistrano
-lock '~> 3.17.0'
+lock '~> 3.20.0'
 
 set :application, 'fora-client'
 set :repo_url, 'https://github.com/FORATeam/fora.git'
