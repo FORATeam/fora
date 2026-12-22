@@ -74,6 +74,7 @@ jobs:
     environment: staging
     permissions:
       contents: read
+      id-token: write
     concurrency:
       group: deploy-staging-server
       cancel-in-progress: false
@@ -88,6 +89,18 @@ jobs:
           ruby-version: 3.1.2
           bundler-cache: true
           working-directory: client
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.DEPLOY_SSH_ROLE_ARN }}
+          aws-region: us-east-1
+          mask-aws-account-id: true
+
+      - name: Open SSH to this runner
+        env:
+          SECURITY_GROUP_ID: ${{ secrets.DEPLOY_SSH_SECURITY_GROUP_ID }}
+        run: .github/scripts/runner-ssh-access.sh open
 
       - name: Deploy using capistrano
         working-directory: client
@@ -105,3 +118,9 @@ jobs:
           ssh-add "$key_dir/id_rsa"
           rm -rf "$key_dir"
           bundle exec cap "$TARGET" deploy
+
+      - name: Close SSH to this runner
+        if: always() && env.SSH_RULE_ID != ''
+        env:
+          SECURITY_GROUP_ID: ${{ secrets.DEPLOY_SSH_SECURITY_GROUP_ID }}
+        run: .github/scripts/runner-ssh-access.sh close
