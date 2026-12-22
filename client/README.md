@@ -18,10 +18,12 @@ Check our [documentation](https://front-end-scaffold-docs.vercel.app/?path=/stor
 
 ### Quick start
 
-First, run the development server:
+The client uses [pnpm](https://pnpm.io) 12; the exact version is pinned in `packageManager` in `package.json`. Install
+the dependencies and run the development server:
 
 ```bash
-yarn dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -34,6 +36,17 @@ on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endp
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated
 as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+
+### pnpm settings
+
+pnpm settings live in [`pnpm-workspace.yaml`](pnpm-workspace.yaml), not in `.npmrc` or the `pnpm` field of
+`package.json`:
+
+- `overrides` forces patched versions of vulnerable transitive dependencies.
+- `allowBuilds` lists the dependencies allowed to run install scripts. When a new dependency needs one, `pnpm install`
+  fails until it is added there with `true` (allow) or `false` (skip).
+- pnpm does not install versions published less than a day ago, and rejects lockfiles that contain them. If an install
+  fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` right after a bump, wait until the version is a day old.
 
 ## Learn More
 
@@ -78,7 +91,7 @@ Here's a step by step guide on how to address vulnerabilities found in productio
 
 1. Go to the Dependabot alerts page and locate the front-end vulnerability to address
 2. Identify if the vulnerability affects production code:
-	- To do so run `yarn npm audit --recursive --environment production`
+	- To do so run `pnpm audit --prod`
 	- If the dependency is _not_ listed by this command, then the vulnerability only affects development code. You can
 	  dismiss the alert on GitHub as “Vulnerable code is not actually used” in the top right corner of the vulnerability
 	  page.
@@ -87,11 +100,11 @@ Here's a step by step guide on how to address vulnerabilities found in productio
 	- This will create a Pull Request with a fix for the vulnerability. If GitHub can generate this PR, then you can
 	  merge and the security alert will disappear.
 	- If the vulnerability can't be patched automatically, follow the steps below.
-4. If the action fails, then you can semi-automatically update the vulnerable dependency by running
-   `npm_config_yes=true npx yarn-audit-fix --only prod`
-	- `yarn-audit-fix` (see [repository](https://github.com/antongolub/yarn-audit-fix)) is a tool that applies the fixes
-	  from `npm audit fix` to Yarn installations
-	- The tool might also not be able to fix the vulnerability. If so, continue with the steps below.
+4. If the action fails and the vulnerable package is a transitive dependency, add an entry to `overrides` in
+   `pnpm-workspace.yaml` that forces the patched version (for example `"ws@>=8.0.0 <8.23.0": "^8.23.0"`) and run
+   `pnpm install`
+	- If the patched version is a new major, check that the packages depending on it still work. If they don't, continue
+	  with the steps below.
 5. If the action fails, then you will have to manually update the dependencies until the vulnerability is solved
 
 ## Security headers
