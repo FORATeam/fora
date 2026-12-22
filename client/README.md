@@ -125,10 +125,13 @@ ones included, has a moderate or higher advisory. Here's a step by step guide on
 
 ## Security headers
 
-Production builds send security headers from `headers()` in [`next.config.js`](next.config.js). The Content Security
-Policy is sent as `Content-Security-Policy-Report-Only` for now: browsers log violations in the console without blocking
-anything. When adding a script, font, image or API call from a new origin, add that origin to the matching directive
-and check the console for `[Report Only]` messages.
+Production builds send security headers from `headers()` in [`next.config.js`](next.config.js), including an enforced
+Content Security Policy: browsers block any script, style, font, image or request the policy does not allow, and log
+the violation in the console. When adding a script, font, image or API call from a new origin, add that origin to the
+matching directive. `next dev` sends no headers, so check new origins with `pnpm build && pnpm start`.
+
+The inline Plausible bootstrap script is allowed by its hash (`plausibleInitHash`). If an update of `next-plausible`
+changes that script, the console shows the new hash to use.
 
 ## Env variables
 
