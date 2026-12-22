@@ -17,7 +17,7 @@ import Button from 'components/button';
 import Icon from 'components/icon';
 import Loading from 'components/loading';
 
-import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?sprite';
+import CHEVRON_DOWN_SVG from 'svgs/ui/chevron-down.svg?react';
 
 const ProjectsList = () => {
   const { filters, search, sort } = useAppSelector((state) => state['/projects']);

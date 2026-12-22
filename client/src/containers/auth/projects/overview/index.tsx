@@ -16,7 +16,7 @@ import { MyProjectCard } from '@/containers/auth/projects/overview/my-project-ca
 import { CardWrapper } from '@/containers/cards/card/wrapper';
 import Wrapper from '@/containers/wrapper';
 import { myProjectsQueryOptions } from '@/pages/auth/projects';
-import CHEVRON_DOWN_SVG from '@/svgs/ui/chevron-down.svg?sprite';
+import CHEVRON_DOWN_SVG from '@/svgs/ui/chevron-down.svg?react';
 
 export default function MyProjectsOverview() {
   const [sort, setSort] = React.useState<'asc' | 'desc'>('asc');

@@ -15,8 +15,8 @@ import Wrapper from 'containers/wrapper';
 import Icon from 'components/icon';
 
 import LOGO_MONOCHROME_SVG from 'svgs/logo-monochrome.svg';
-import LINKEDIN_SVG from 'svgs/social/linkedin.svg?sprite';
-import TWITTER_SVG from 'svgs/social/twitter.svg?sprite';
+import LINKEDIN_SVG from 'svgs/social/linkedin.svg?react';
+import TWITTER_SVG from 'svgs/social/twitter.svg?react';
 
 const Footer = () => {
   const { pathname } = useRouter();

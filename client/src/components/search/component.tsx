@@ -6,7 +6,7 @@ import cx from 'classnames';
 import Input from 'components/forms/input';
 import Icon from 'components/icon';
 
-import CLOSE_SVG from 'svgs/ui/close.svg?sprite';
+import CLOSE_SVG from 'svgs/ui/close.svg?react';
 
 const THEME = {
   green: 'text-black placeholder-grey-0 bg-green-0 text-sm',

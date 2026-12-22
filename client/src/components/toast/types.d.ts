@@ -1,12 +1,11 @@
 import { ReactNode } from 'react';
 
+import type { IconProps } from 'components/icon/types';
+
 export type Level = 'info' | 'success' | 'warning' | 'error';
 
 export interface ToastThemeOption {
-  icon: {
-    id: string;
-    viewBox: string;
-  };
+  icon: IconProps['icon'];
   bg: string;
   hoverBg: string;
 }

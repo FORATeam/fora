@@ -48,20 +48,19 @@ const nextConfig = {
     remotePatterns: uploadsPattern ? [uploadsPattern] : [],
   },
   output: 'standalone',
-  webpack(config) {
+  webpack(config, { defaultLoaders }) {
     const imageRule = config.module.rules.find((rule) => rule?.loader === 'next-image-loader');
-    const notSprite = { not: [...imageRule.resourceQuery.not, /sprite/] };
+    const notComponent = { not: [...imageRule.resourceQuery.not, /react/] };
     // A custom .svg rule makes Next drop svg from its image rule, so plain svg imports get their own copy of it.
     config.module.rules.push(
-      { ...imageRule, test: /\.svg$/i, resourceQuery: notSprite },
+      { ...imageRule, test: /\.svg$/i, resourceQuery: notComponent },
       {
         test: /\.svg$/i,
-        resourceQuery: /sprite/,
-        // Several icons share a file name in different folders; the hash keeps their symbol ids apart.
-        use: { loader: 'svg-sprite-loader', options: { symbolId: '[name]-[hash:8]' } },
+        resourceQuery: /react/,
+        use: [defaultLoaders.babel, require.resolve('./loaders/svg-component')],
       },
     );
-    imageRule.resourceQuery = notSprite;
+    imageRule.resourceQuery = notComponent;
     return config;
   },
   async headers() {

@@ -7,7 +7,7 @@ import MoreFiltersSelected from 'containers/filters/selected/more-filters';
 import Icon from 'components/icon';
 import Tooltip from 'components/tooltip';
 
-import INFO_SVG from 'svgs/ui/info.svg?sprite';
+import INFO_SVG from 'svgs/ui/info.svg?react';
 
 import { FILTERS } from './constants';
 

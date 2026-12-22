@@ -1,9 +1,9 @@
-import ANIMAL_WELFARE_SVG from 'svgs/areas-of-focus/animal-welfare.svg?sprite';
-import BIODIVERSITY_SVG from 'svgs/areas-of-focus/biodiversity.svg?sprite';
-import LAND_CONSERVATION_SVG from 'svgs/areas-of-focus/land-conservation.svg?sprite';
-import RESEARCH_SVG from 'svgs/areas-of-focus/research.svg?sprite';
-import TOXINS_REDUCTION_SVG from 'svgs/areas-of-focus/toxins-reduction.svg?sprite';
-import URBAN_FARMING_SVG from 'svgs/areas-of-focus/urban-farming.svg?sprite';
+import ANIMAL_WELFARE_SVG from 'svgs/areas-of-focus/animal-welfare.svg?react';
+import BIODIVERSITY_SVG from 'svgs/areas-of-focus/biodiversity.svg?react';
+import LAND_CONSERVATION_SVG from 'svgs/areas-of-focus/land-conservation.svg?react';
+import RESEARCH_SVG from 'svgs/areas-of-focus/research.svg?react';
+import TOXINS_REDUCTION_SVG from 'svgs/areas-of-focus/toxins-reduction.svg?react';
+import URBAN_FARMING_SVG from 'svgs/areas-of-focus/urban-farming.svg?react';
 
 export const PRINCIPLES = [
   {

@@ -5,7 +5,7 @@ import cx from 'classnames';
 import Icon from 'components/icon';
 import Tooltip from 'components/tooltip';
 
-import INFO_SVG from 'svgs/ui/info.svg?sprite';
+import INFO_SVG from 'svgs/ui/info.svg?react';
 export interface InfoCardProps {
   data: {
     id: string;

@@ -9,7 +9,7 @@ import MoreFilters from 'containers/action-map/filters/modals/more-filters';
 import Icon from 'components/icon';
 import Modal from 'components/modal';
 
-import FILTERS_SVG from 'svgs/ui/filters.svg?sprite';
+import FILTERS_SVG from 'svgs/ui/filters.svg?react';
 
 interface MoreFiltersSelectedProps {}
 

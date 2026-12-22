@@ -2,8 +2,8 @@ import React from 'react';
 
 import Icon from 'components/icon';
 
-import CHEVRON_LEFT from 'svgs/ui/chevron-left.svg?sprite';
-import CHEVRON_RIGHT from 'svgs/ui/chevron-right.svg?sprite';
+import CHEVRON_LEFT from 'svgs/ui/chevron-left.svg?react';
+import CHEVRON_RIGHT from 'svgs/ui/chevron-right.svg?react';
 
 import type { PreviewProps } from './types';
 

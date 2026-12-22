@@ -11,8 +11,8 @@ import Button from 'components/button';
 import Carousel from 'components/carousel';
 import Icon from 'components/icon';
 
-import CHECK_SVG from 'svgs/ui/check.svg?sprite';
-import CHEVRON_RIGHT from 'svgs/ui/chevron-right.svg?sprite';
+import CHECK_SVG from 'svgs/ui/check.svg?react';
+import CHEVRON_RIGHT from 'svgs/ui/chevron-right.svg?react';
 
 const Invest = () => {
   const { data: areasData } = useAreas();

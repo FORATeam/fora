@@ -8,7 +8,7 @@ import { Widget } from '@/types/api/widget';
 import Icon from 'components/icon';
 import Loading from 'components/loading';
 
-import NO_DATA_SVG from 'svgs/ui/no-data.svg?sprite';
+import NO_DATA_SVG from 'svgs/ui/no-data.svg?react';
 
 import { HorizontalBarChart, PieChart } from './types';
 
