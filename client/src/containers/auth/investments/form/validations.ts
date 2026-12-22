@@ -1,5 +1,4 @@
-import { z } from 'zod';
-
+import { z } from '@/lib/zod';
 import { CapitalType } from '@/types/api/capital-type';
 import { Demographic } from '@/types/api/demographic';
 import { FundingType } from '@/types/api/funding-type';
@@ -7,32 +6,28 @@ import { DurationGranInvestment } from '@/types/api/grant-duration';
 import { Privacy } from '@/types/api/privacy';
 
 const BaseInvestmentZodSchema = z.object({
-  project_id: z
-    .string({
-      message: 'Please, select a project',
-    })
-    .uuid(),
+  project_id: z.uuid({ error: 'Please, select a project' }),
   amount: z.number().positive(),
   year_invested: z.number().positive(),
   initial_funded_year: z.number().positive(),
   areas: z.array(z.string()).min(1, {
-    message: 'Please select at least one area',
+    error: 'Please select at least one area',
   }),
   areas_other: z.string().optional(),
-  privacy: z.nativeEnum(Privacy).default(Privacy.All),
+  privacy: z.enum(Privacy).default(Privacy.All),
   countries: z.array(z.string()).min(1),
   states: z.array(z.string()).optional(),
 });
 
 const GrantSchema = z
   .object({
-    grant_duration: z.nativeEnum(DurationGranInvestment),
+    grant_duration: z.enum(DurationGranInvestment),
     number_of_grant_years: z.number().positive().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.grant_duration === 'multi_year' && !data.number_of_grant_years) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please provide the number of years',
         path: ['number_of_grant_years'],
       });
@@ -41,15 +36,15 @@ const GrantSchema = z
 
 const CapitalTypeAndFundingTypeSchema = z
   .object({
-    capital_type: z.nativeEnum(CapitalType),
+    capital_type: z.enum(CapitalType),
     capital_type_other: z.string().optional(),
-    funding_type: z.nativeEnum(FundingType).optional(),
+    funding_type: z.enum(FundingType).optional(),
     funding_type_other: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.capital_type === 'grants' && !data.funding_type) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Funding type is mandatory for grants',
         path: ['funding_type'],
       });
@@ -57,7 +52,7 @@ const CapitalTypeAndFundingTypeSchema = z
 
     if (data.capital_type === CapitalType.Other && !data.capital_type_other) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please provide a capital',
         path: ['capital_type_other'],
       });
@@ -65,7 +60,7 @@ const CapitalTypeAndFundingTypeSchema = z
 
     if (data.funding_type === FundingType.Other && !data.funding_type_other) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please provide a value for other',
         path: ['funding_type_other'],
       });
@@ -74,13 +69,13 @@ const CapitalTypeAndFundingTypeSchema = z
 
 const FundingSchema = z
   .object({
-    funding_type: z.nativeEnum(FundingType),
+    funding_type: z.enum(FundingType),
     funding_type_other: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.funding_type === FundingType.Other && !data.funding_type_other) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please provide a value for other',
         path: ['funding_type_other'],
       });
@@ -90,14 +85,14 @@ const FundingSchema = z
 const DemographicsSchema = z
   .object({
     demographics: z.array(z.string()).min(1, {
-      message: 'Please select at least one demography',
+      error: 'Please select at least one demography',
     }),
     demographics_other: z.string().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.demographics.includes(Demographic.Other) && !data.demographics_other) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please provide a value for other',
         path: ['demographics_other'],
       });
@@ -105,15 +100,15 @@ const DemographicsSchema = z
   });
 
 const InvestmentZodSchema = BaseInvestmentZodSchema.extend({
-  ...FundingSchema.innerType().shape,
-  ...GrantSchema.innerType().shape,
-  ...DemographicsSchema.innerType().shape,
-  ...CapitalTypeAndFundingTypeSchema.innerType().shape,
+  ...FundingSchema.shape,
+  ...GrantSchema.shape,
+  ...DemographicsSchema.shape,
+  ...CapitalTypeAndFundingTypeSchema.shape,
 });
 
 const InternalYes = InvestmentZodSchema.extend({
   internal_demographics_collection: z.literal('yes'),
-  ...DemographicsSchema.innerType().shape,
+  ...DemographicsSchema.shape,
 });
 
 const InternalNo = InvestmentZodSchema.extend({

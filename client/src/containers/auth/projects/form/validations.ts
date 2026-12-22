@@ -1,41 +1,39 @@
-import { z } from 'zod';
-
+import { z } from '@/lib/zod';
 import { Demographic } from '@/types/api/demographic';
 
 const ProjectZodSchema = z.object({
   name: z
     .string({
-      message: `Name cannot be empty`,
+      error: `Name cannot be empty`,
     })
     .min(3, {
-      message: `Name must contain at least 3 characters`,
+      error: `Name must contain at least 3 characters`,
     }),
   website: z
-    .string()
     .url({
-      message: `Website must be a valid URL starting with http(s)://`,
+      error: `Website must be a valid URL starting with http(s)://`,
     })
     .optional(),
   description: z.string({
-    message: `Description cannot be empty`,
+    error: `Description cannot be empty`,
   }),
   recipient_legal_status: z.string({
-    message: `A legal status must be selected`,
+    error: `A legal status must be selected`,
   }),
-  logo: z.instanceof(File).optional(),
+  logo: z.file().optional(),
   country_id: z.string({
-    message: 'A country must be selected',
+    error: 'A country must be selected',
   }),
   state_id: z.string().optional(),
   city: z.string({
-    message: 'City cannot be empty',
+    error: 'City cannot be empty',
   }),
 });
 
 const LeadershipDemographicsSchema = z
   .object({
     leadership_demographics: z.array(z.string()).min(1, {
-      message: 'Please select at least one demography',
+      error: 'Please select at least one demography',
     }),
     leadership_demographics_other: z.string().optional(),
   })
@@ -45,7 +43,7 @@ const LeadershipDemographicsSchema = z
       !data.leadership_demographics_other
     ) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please provide a value for other',
         path: ['leadership_demographics_other'],
       });
@@ -54,7 +52,7 @@ const LeadershipDemographicsSchema = z
 
 const InternalYes = ProjectZodSchema.extend({
   internal_leadership_demographics_collection: z.literal('yes'),
-  ...LeadershipDemographicsSchema.innerType().shape,
+  ...LeadershipDemographicsSchema.shape,
 });
 
 const InternalNo = ProjectZodSchema.extend({
