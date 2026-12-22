@@ -19,8 +19,8 @@ automatically deploy both applications from key branches (`staging` and `main`) 
 environments (`staging` and `production`).
 
 The client deploy only runs after the `Client checks` job (type check, lint with no warnings, unit tests) and the
-`Client dependency audit` job pass. The audit fails on critical advisories in production dependencies; lower severities
-only show up in its summary.
+`Client dependency audit` job pass. The audit fails on high and critical advisories in production dependencies; lower
+severities only show up in its summary.
 
 Actions in the workflows are pinned to full commit SHAs, with the release tag in a trailing comment. Pin new actions the
 same way; Dependabot opens a monthly PR to update them.

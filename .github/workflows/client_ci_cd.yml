@@ -63,7 +63,7 @@ jobs:
           package_json_file: client/package.json
 
       - name: Audit production dependencies
-        run: pnpm audit --prod --audit-level=critical
+        run: pnpm audit --prod --audit-level=high
 
   deploy:
     name: Deploy client app
