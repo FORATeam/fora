@@ -1,5 +1,4 @@
 import type { FieldState, FieldValidator } from 'final-form';
-import validate from 'validate.js';
 
 export const composeValidators =
   (validations: unknown[]) =>
@@ -12,10 +11,6 @@ export const composeValidators =
       const errors = validations.map((validator: unknown) => {
         if (typeof validator === 'function') {
           return validator(value, allValues, meta);
-        }
-
-        if (validator) {
-          return validate.single(value, validator);
         }
 
         return undefined;
